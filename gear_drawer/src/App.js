@@ -26,7 +26,7 @@ function App() {
   const onFormChange = (change) =>{
     var newGear = DrawGear.drawGear(change.module, change.gear);
     setGear(newGear);
-    var newSvg = makerjs.exporter.toSVG(newGear);
+    var newSvg = makerjs.exporter.toSVG(newGear, {svgAttrs: {width: "100%", height: "100%", style: "max-height: 90vh"}});
     setSvg(newSvg);
     var newDxf = makerjs.exporter.toDXF(newGear);
     setDxf(newDxf);
