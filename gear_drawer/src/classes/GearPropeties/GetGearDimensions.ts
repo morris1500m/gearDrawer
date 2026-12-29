@@ -125,7 +125,7 @@ import { GearDataRow } from './GearDataRow'
         }
     }
 
-    static GetEpicyclicPinionDimensions(teethNumber: number){
+    static GetEpicyclicPinionDimensions(teethNumber: number, gearRatio: number){
         var s;
         if (teethNumber > 10){
             s= 1.25;
@@ -169,8 +169,11 @@ import { GearDataRow } from './GearDataRow'
             throw new RangeError("Minimum number of teeth in Epicyclic wheel is 6");
         }
 
-        if(ha && p){
-            var hf = ha+0.4;
+        // The pinion root has to clear the addendum of the mating wheel, not its own
+        var wheel = this.GetEpicyclicWheelDimensions(teethNumber, gearRatio);
+
+        if(ha && p && wheel){
+            var hf = wheel.addendumHeight+0.4;
             return new GearDimensions(teethNumber, hf, ha, s, p);
         }
     }

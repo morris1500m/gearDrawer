@@ -46,7 +46,7 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
             if (gearType === gearTypes[0].value && pinionOrWheel === selectPinionOrWheel[0].value){
                 newGearDimensions = GetGearDimensions.GetEpicyclicWheelDimensions(pinionNumber, gearRatio);
             } else if (gearType === gearTypes[0].value && pinionOrWheel === selectPinionOrWheel[1].value) {
-                newGearDimensions = GetGearDimensions.GetEpicyclicPinionDimensions(pinionNumber);
+                newGearDimensions = GetGearDimensions.GetEpicyclicPinionDimensions(pinionNumber, gearRatio);
             } else if (gearType === gearTypes[1].value) {
                 newGearDimensions = GetGearDimensions.GetCycloidalGearDimensions(teethNumber);
             }
@@ -65,6 +65,7 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
             <>
                 <Dropdown onChange ={(e) => setPinionOrWheel(e)} currentSelection={pinionOrWheel} id="pinion-or-wheel" label="" options={selectPinionOrWheel} />
                 <Dropdown onChange ={(e) => setPinionNumber(e)} currentSelection={pinionNumber} id="pinion-number" label="Select Pinion Number:" options={availbleEpicyclicPinionNumbers} />
+                <Dropdown onChange ={(e) => setGearRatio(e)} currentSelection={gearRatio} id="gear-ratio" label="Gear Ratio:" options={availbleEpicyclicGearRatios} />
             </>
         )
     }
@@ -105,7 +106,7 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
             return gearType + "_wheel_gearModule" + mod + "teethNum" + (pinionNumber*gearRatio);
         } else if (gearType === gearTypes[0].value && pinionOrWheel === selectPinionOrWheel[1].value) {
             // EpicyclicPinion
-            return gearType + "_pinion_gearModule" + mod + "teethNum" + pinionNumber;
+            return gearType + "_pinion_gearModule" + mod + "teethNum" + pinionNumber + "ratio" + gearRatio.toString().replaceAll(".", "_");
         } else if (gearType === gearTypes[1].value) {
             // CycloidalWheel
             var pinionOrWheelString= teethNumber>=16 ? "wheel" : "pinion";
