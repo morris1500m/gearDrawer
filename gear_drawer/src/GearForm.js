@@ -42,7 +42,12 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
 
     useEffect(() => {
         var newGearDimensions;
+        const moduleNumber = Number(module);
         try {
+            if (!(moduleNumber > 0 && Number.isFinite(moduleNumber))) {
+                throw new RangeError("Module must be a number greater than 0");
+            }
+
             if (gearType === gearTypes[0].value && pinionOrWheel === selectPinionOrWheel[0].value){
                 newGearDimensions = GetGearDimensions.GetEpicyclicWheelDimensions(pinionNumber, gearRatio);
             } else if (gearType === gearTypes[0].value && pinionOrWheel === selectPinionOrWheel[1].value) {
@@ -52,11 +57,12 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
             }
         } catch (err) {
             setErrorMessage(err.message);
+            onFormChange(null);
         }
 
         if(newGearDimensions) {
             setErrorMessage("");
-            onFormChange({"gear":newGearDimensions, "module":module});
+            onFormChange({"gear":newGearDimensions, "module":moduleNumber});
         };
     }, [gearType, pinionOrWheel, module, teethNumber, pinionNumber, gearRatio]);
 
@@ -120,7 +126,7 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
             <StyledTextField  id="module" label="module" defaultValue={module} onChange={(e) => setModule(e.target.value)} />
 			<Dropdown onChange ={(e) => setGearType(e)} id="gear-type" label="Choose a gear type:" currentSelection={gearType} options={gearTypes} />
             {GetForm()}
-            <Button download={GetFileName()} href={`data:application/octet-stream;base64,${btoa(dxfString)}`} variant="contained">Download DXF</Button>
+            <Button disabled={!dxfString} download={GetFileName()} href={dxfString ? `data:application/octet-stream;base64,${btoa(dxfString)}` : undefined} variant="contained">Download DXF</Button>
             <p>{errorMessage}</p>
         </StyledForm>
     </>
