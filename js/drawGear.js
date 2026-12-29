@@ -421,12 +421,12 @@ function buttonClick() {
 
     if (gearType == "epicycloidal") {
         var pinionOrWheel= document.getElementById("pinion-or-wheel").value;
+        var pinionNumber = document.getElementById("pinion-teeth-number").value;
         if (pinionOrWheel == "wheel") {
-            var pinionNumber = document.getElementById("pinion-teeth-number").value;
             var gearRatio = document.getElementById("gear-ratio").value;;
             drawEpicyclicWheel(pinionNumber, gearRatio, gearModule);
         } else {
-            drawEpicyclicPinion(teethNumber, gearModule);
+            drawEpicyclicPinion(pinionNumber, gearModule);
         }
         
     } else {
