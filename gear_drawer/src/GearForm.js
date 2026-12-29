@@ -97,7 +97,9 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
         }
     }
 
-    const GetFileName = () =>{
+    const GetFileName = () => GetGearName() + ".dxf";
+
+    const GetGearName = () =>{
         const mod = module.toString().replaceAll(".", "_");
 
         if (gearType === gearTypes[0].value && pinionOrWheel === selectPinionOrWheel[0].value){
