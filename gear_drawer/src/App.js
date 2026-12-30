@@ -24,6 +24,14 @@ function App() {
   const module = 0.2;
 
   const onFormChange = (change) =>{
+    if (!change) {
+      // Invalid input, don't leave the previous gear on screen or downloadable
+      setGear(null);
+      setSvg("");
+      setDxf(null);
+      return;
+    }
+
     var newGear = DrawGear.drawGear(change.module, change.gear);
     setGear(newGear);
     var newSvg = makerjs.exporter.toSVG(newGear);
