@@ -392,6 +392,31 @@ function pinionOrWheelSelected(){
     }
 }
 
+// Returns what is wrong with the form input, or an empty string if a gear can be drawn from it
+function findInputError() {
+    var gearModule = Number(document.getElementById("gear-module").value);
+    if (!(gearModule > 0 && Number.isFinite(gearModule))) {
+        return "Module must be a number greater than 0";
+    }
+
+    if (document.getElementById("gear-type").value == "cycloidal") {
+        var teethNumber = Number(document.getElementById("teeth-number").value);
+        if (!Number.isInteger(teethNumber)) {
+            return "Number of teeth must be a whole number";
+        } else if (teethNumber < 8) {
+            return "Minimum number of teeth for a cycloidal gear is 8";
+        }
+    } else if (document.getElementById("pinion-or-wheel").value == "wheel") {
+        var pinionNumber = document.getElementById("pinion-teeth-number").value;
+        var gearRatio = document.getElementById("gear-ratio").value;
+        if (!Number.isInteger(pinionNumber * gearRatio)) {
+            return "A "+pinionNumber+" tooth pinion with a gear ratio of "+gearRatio+" needs a wheel with "+(pinionNumber * gearRatio)+" teeth, choose a combination that gives a whole number";
+        }
+    }
+
+    return "";
+}
+
 function buttonClick() {
     var magnification = 100;
     var teethNumber = document.getElementById("teeth-number").value;
@@ -402,6 +427,12 @@ function buttonClick() {
     console.log(gearModule);
 
     d3.selectAll("svg").remove();
+
+    var inputError = findInputError();
+    document.getElementById("error-message").textContent = inputError;
+    if (inputError) {
+        return;
+    }
 
     //Create SVG element
     svg = d3.select("#svg-column")
