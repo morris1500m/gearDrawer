@@ -254,10 +254,8 @@ class GearDataRow {
     }
 }
 
-function drawEpicyclicWheel(pinionNumber, gearRatio, gearModule){
-    var s= 1.57;
-    var hf= 1.57;
-
+// Addendum data of the wheel that mates with the given pinion
+function getEpicyclicWheelData(pinionNumber, gearRatio){
     var z3= new GearDataRow(3, [new  GearData(1.259, 1.855, 6),new  GearData(1.335, 1.968, 7), new  GearData(1.403, 2.068, 8), new  GearData(1.465, 2.160, 9), new  GearData(1.523, 2.244, 10), new  GearData(1.626, 2.396, 12), new  GearData(1.718, 2.532, 14), new  GearData(1.760, 2.594, 15), new  GearData(1.801, 2.654, 16)]);
     var z4= new GearDataRow(4, [new  GearData(1.280, 1.886, 6),new  GearData(1.359, 2.003, 7), new  GearData(1.430, 2.107, 8), new  GearData(1.494, 2.202, 9), new  GearData(1.554, 2.290, 10), new  GearData(1.661, 2.448, 12), new  GearData(1.756, 2.589, 14), new  GearData(1.801, 2.654, 15), new  GearData(1.843, 2.715, 16)]);
     var z5= new GearDataRow(5, [new  GearData(1.293, 1.906, 6),new  GearData(1.374, 2.025, 7), new  GearData(1.447, 2.132, 8), new  GearData(1.513, 2.230, 9), new  GearData(1.574, 2.320, 10), new  GearData(1.684, 2.482, 12), new  GearData(1.782, 2.626, 14), new  GearData(1.827, 2.692, 15), new  GearData(1.870, 2.756, 16)]);
@@ -297,6 +295,14 @@ function drawEpicyclicWheel(pinionNumber, gearRatio, gearModule){
         }
     }
     console.log(data);
+    return data;
+}
+
+function drawEpicyclicWheel(pinionNumber, gearRatio, gearModule){
+    var s= 1.57;
+    var hf= 1.57;
+    var data = getEpicyclicWheelData(pinionNumber, gearRatio);
+
     if(data){
         drawGear(pinionNumber * gearRatio, gearModule, hf, data.ha, s, data.p);
     } else {
@@ -304,7 +310,7 @@ function drawEpicyclicWheel(pinionNumber, gearRatio, gearModule){
     }
 }
 
-function drawEpicyclicPinion(teethNumber, gearModule){
+function drawEpicyclicPinion(teethNumber, gearRatio, gearModule){
     var s;
     if (teethNumber > 10){
         s= 1.25;
@@ -348,7 +354,8 @@ function drawEpicyclicPinion(teethNumber, gearModule){
         // error
     }
 
-    var hf = ha+0.4;
+    // The pinion root has to clear the addendum of the mating wheel, not its own
+    var hf = getEpicyclicWheelData(teethNumber, gearRatio).ha+0.4;
 
     drawGear(teethNumber, gearModule, hf, ha, s, p);
 }
@@ -362,7 +369,7 @@ function epicycloidalWheelUi() {
 function  epicycloidalPinionUi() {
     document.getElementById("cycloidal-form").style.display = 'none';
     document.getElementById("epicycloidal-form").style.display = '';
-    document.getElementById("epicycloidal-wheel-form").style.display = 'none';
+    document.getElementById("epicycloidal-wheel-form").style.display = '';
 }
 
 function cycloidalGearUi(){
@@ -421,12 +428,12 @@ function buttonClick() {
 
     if (gearType == "epicycloidal") {
         var pinionOrWheel= document.getElementById("pinion-or-wheel").value;
+        var pinionNumber = document.getElementById("pinion-teeth-number").value;
+        var gearRatio = document.getElementById("gear-ratio").value;
         if (pinionOrWheel == "wheel") {
-            var pinionNumber = document.getElementById("pinion-teeth-number").value;
-            var gearRatio = document.getElementById("gear-ratio").value;;
             drawEpicyclicWheel(pinionNumber, gearRatio, gearModule);
         } else {
-            drawEpicyclicPinion(teethNumber, gearModule);
+            drawEpicyclicPinion(pinionNumber, gearRatio, gearModule);
         }
         
     } else {
