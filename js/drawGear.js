@@ -152,10 +152,9 @@ function drawGear(teethNum, module, hf, ha, s, p) {
 
     // Find centre of andendum radius  
     var centreOfAndendumLeftOrigin = findCentrePointOfArc(radiusOfAdendum, leftToothPitchCirclePointOrigin, toothTipPointOrigin);  
-    var topOfArc = addPoints(centreOfAndendumLeftOrigin, new Point(0, -radiusOfAdendum));
 
-    // angle between top of circle and tooth tip
-    var toothTipAngleOffsetOrigin = getAngleBetweenToPointsOnCircle(topOfArc, toothTipPointOrigin, radiusOfAdendum);
+    // angle between top of circle and tooth tip, signed as the centre can be on either side of the tooth centreline
+    var toothTipAngleOffsetOrigin = Math.atan2(centreOfAndendumLeftOrigin.x - toothTipPointOrigin.x, centreOfAndendumLeftOrigin.y - toothTipPointOrigin.y);
     // angle between tooth tip and intersection of max tooth thickness and pitch radius
     var toothTipAngleAndendumOrigin = getAngleBetweenToPointsOnCircle(toothTipPointOrigin, leftToothPitchCirclePointOrigin, radiusOfAdendum); 
 
