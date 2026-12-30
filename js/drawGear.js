@@ -375,7 +375,7 @@ function gearTypeSelection(){
     var gearType = document.getElementById("gear-type").value;
 
     if (gearType == "epicycloidal") {
-        epicycloidalPinionUi();
+        pinionOrWheelSelected();
     } else if (gearType == "cycloidal") {
         cycloidalGearUi();
     }
@@ -436,7 +436,9 @@ function buttonClick() {
 
 function init() {
     console.log("hello");
-    cycloidalGearUi();
+    // Use the current selection, browsers can restore it when the page is reloaded
+    gearTypeSelection();
 }
 
-init();
+// This script is loaded in the head, so the form doesn't exist until the page has been parsed
+document.addEventListener("DOMContentLoaded", init);
