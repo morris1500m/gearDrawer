@@ -97,6 +97,11 @@ import { GearDataRow } from './GearDataRow'
     static GetEpicyclicWheelDimensions(pinionNumber: number, gearRatio: number) {
         var s= 1.57;
         var hf= 1.57;
+
+        if (!Number.isInteger(pinionNumber * gearRatio)) {
+            throw new RangeError("A " + pinionNumber + " tooth pinion with a gear ratio of " + gearRatio + " needs a wheel with " + (pinionNumber * gearRatio) + " teeth, choose a combination that gives a whole number");
+        }
+
         var gearData = this.GetEpicyclicGearData();
 
         var dataRow;
