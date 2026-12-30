@@ -165,6 +165,12 @@ function drawGear(teethNum, module, hf, ha, s, p) {
     var startDendumAngleOrigin = angleBetweenToothFlankAndCentreLine;
     var endDendumAngleOrigin = angleBetweenTeeth - angleBetweenToothFlankAndCentreLine;
 
+    // Shrink gears that are too big for the drawing area so they fit
+    var scale = Math.min(1, 0.95 * Math.min(width, height) / (2*andendumRadius));
+    svg = svg.append("g")
+        .attr("transform", "translate("+centreX*(1-scale)+","+centreY*(1-scale)+") scale("+scale+")")
+        .attr("stroke-width", 1/scale);
+
     for (let i = 0; i< teethNum; i++){
         // Find angle of centreline of tooth in radians
         var theta = angleBetweenTeeth * i + Math.PI; 
