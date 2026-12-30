@@ -175,8 +175,8 @@ function drawGear(teethNum, module, hf, ha, s, p) {
 
         drawArc(radiusOfAdendum, centreOfAndendumLeft, startAdendumAngleOrigin + theta, endAdendumAngleOrigin + theta); 
         drawArc(radiusOfAdendum, mirrorPointX(centreOfAndendumLeft), -1*startAdendumAngleOrigin - theta, -1*endAdendumAngleOrigin - theta); 
+        // Root between this tooth and the next one, the root on the other side belongs to the previous tooth
         drawArc(dendeumRadius, originPoint, endDendumAngleOrigin+ theta, startDendumAngleOrigin+ theta);  
-        drawArc(dendeumRadius, originPoint, -1*endDendumAngleOrigin+ theta, -1*startDendumAngleOrigin+ theta);    
 
         drawLine(rightToothDendeumPoint, leftToothPitchCirclePoint);
         drawLine(mirrorPointX(rightToothDendeumPoint), mirrorPointX(leftToothPitchCirclePoint));

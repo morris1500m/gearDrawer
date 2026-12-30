@@ -66,11 +66,8 @@ export default class DrawGear {
             var startAngle1 = startDendumAngleOrigin + theta - Math.PI/2;
             var endAngle1 = endDendumAngleOrigin+ theta - Math.PI/2;
 
-            var startAngle2 = -1*endDendumAngleOrigin+ theta - Math.PI/2;
-            var endAngle2 = -1*startDendumAngleOrigin+ theta - Math.PI/2;
-
+            // Root between this tooth and the next one, the root on the other side belongs to the previous tooth
             const makerArc3 = {type: 'arc', origin: [0, 0],radius: dendeumRadius,startAngle: this.toDegrees(startAngle1),endAngle: this.toDegrees(endAngle1)}
-            const makerArc4 = {type: 'arc', origin: [0, 0],radius: dendeumRadius,startAngle: this.toDegrees(startAngle2),endAngle: this.toDegrees(endAngle2)}
 
             var leftToothDendeumPoint = rightToothDendeumPoint.MirrorPointX();
             var rightToothPitchCirclePoint = leftToothPitchCirclePoint.MirrorPointX();
@@ -78,7 +75,7 @@ export default class DrawGear {
             const makerLine1 = {type: 'line', origin: [rightToothDendeumPoint.x, rightToothDendeumPoint.y], end: [leftToothPitchCirclePoint.x, leftToothPitchCirclePoint.y] };
             const makerLine2 = {type: 'line', origin: [leftToothDendeumPoint.x, leftToothDendeumPoint.y], end: [rightToothPitchCirclePoint.x, rightToothPitchCirclePoint.y] };
 
-            paths.push(makerLine1, makerLine2, makerArc1, makerArc2, makerArc3, makerArc4);
+            paths.push(makerLine1, makerLine2, makerArc1, makerArc2, makerArc3);
         }
 
         var gear:any = { models: {}, paths: {} };
