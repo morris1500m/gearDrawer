@@ -48,7 +48,7 @@ export const GearForm = ({onFormChange, initModule, dxfString}) => {
             } else if (gearType === gearTypes[0].value && pinionOrWheel === selectPinionOrWheel[1].value) {
                 newGearDimensions = GetGearDimensions.GetEpicyclicPinionDimensions(pinionNumber);
             } else if (gearType === gearTypes[1].value) {
-                newGearDimensions = GetGearDimensions.GetCycloidalGearDimensions(teethNumber);
+                newGearDimensions = GetGearDimensions.GetCycloidalGearDimensions(Number(teethNumber));
             }
         } catch (err) {
             setErrorMessage(err.message);

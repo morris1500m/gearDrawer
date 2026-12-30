@@ -10,7 +10,9 @@ import { GearDataRow } from './GearDataRow'
         var ha;
         var p;
     
-        if (teethNumber<8) {
+        if (!Number.isInteger(teethNumber)) {
+            throw new RangeError("Number of teeth must be a whole number");
+        } else if (teethNumber<8) {
             throw new RangeError("minimum number of pinion teeth for Cycloidal gear is 8");
         } else if (teethNumber===8) {
             ha = 1.16;
